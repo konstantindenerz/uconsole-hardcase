@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>0V3RR1D3 // uConsole Hardcase</title>
+<meta name="description" content="3D-printed hard case for the ClockworkPi uConsole. 216.8 × 162.8 × 50 mm, TPU drop inserts, two latches, data vault, stand handle. 3MF plates and STLs, two colours, no supports.">
+<meta name="author" content="Konstantin Denerz">
+<meta name="theme-color" content="#08080a">
+<link rel="canonical" href="https://konstantin-denerz.com/uconsole-hardcase/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v10l-6 6H0z' fill='%23ffc400'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="0V3RR1D3 // uConsole Hardcase">
+<meta property="og:description" content="3D-printed hard case for the ClockworkPi uConsole with TPU drop inserts. 8 print plates, 3D viewer.">
+<meta property="og:url" content="https://konstantin-denerz.com/uconsole-hardcase/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Chakra+Petch:wght@400;500;600&family=Share+Tech+Mono&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="chrome">
+  <div class="top">
+    <p class="brand"><b>0V3RR1D3</b> // uCONSOLE HARDCASE</p>
+    <div class="tags">
+      <span class="tag y">50 mm</span>
+      <span class="tag">2 COLOURS · NO SUPPORTS</span>
+      <span class="tag">BUILD <span data-version>v1.0.0</span></span>
+      <a class="tag y" data-repo href="https://github.com/konstantindenerz/uconsole-hardcase" rel="noopener">GITHUB</a>
+    </div>
+  </div>
+  <nav class="sheets" aria-label="Sections">
+    <a href="#viewer"><small>01</small>3D</a>
+    <a href="#downloads"><small>02</small>Downloads</a>
+    <a href="#print"><small>03</small>Print</a>
+    <a href="#specs"><small>04</small>Specs</a>
+    <a href="#bom"><small>05</small>Parts</a>
+    <a href="#checks"><small>06</small>Checks</a>
+    <a href="#pictures"><small>07</small>Pictures</a>
+  </nav>
+</header>
+
+<main id="main">
+<div class="wrap" id="viewer">
+  <section class="bay" aria-label="3D view">
+    <div class="stage">
+      <div id="gl"></div>
+      <div class="labels" id="labels"></div>
+      <div class="scan"></div>
+      <span class="corner a"></span><span class="corner b"></span><span class="corner c"></span><span class="corner d"></span>
+      <div class="hud tl" aria-live="off">LID <b id="hLid">0°</b> · LATCH <b id="hLatch">SHUT</b> · CUT <b id="hCut">OFF</b></div>
+      <div class="hud br">DRAG = ORBIT · SCROLL = ZOOM<br>RIGHT DRAG = PAN</div>
+      <div class="views" role="group" aria-label="Camera view">
+        <button type="button" data-view="iso">Iso</button><button type="button" data-view="top">Top</button><button type="button" data-view="front">Front</button>
+        <button type="button" data-view="side">Side</button><button type="button" data-view="back">Hinge</button><button type="button" data-view="bottom">Bottom</button>
+      </div>
+      <div class="loading" id="loading" role="status">LOADING MODEL</div>
+    </div>
+  </section>
+
+  <aside class="rail" aria-label="Viewer controls and configuration">
+    <section>
+      <h2>Controls</h2>
+      <div class="ctl">
+        <div class="btns">
+          <button type="button" class="primary" id="bOpen">Open case</button>
+          <button type="button" id="bExplode" aria-pressed="false">Explode</button>
+          <button type="button" class="on" id="bDev" aria-pressed="true">uConsole</button>
+          <button type="button" class="on" id="bFoam" aria-pressed="true">TPU</button>
+          <button type="button" class="on" id="bHandle" aria-pressed="true">Handle</button>
+          <button type="button" class="on" id="bDims" aria-pressed="true">Dims</button>
+          <button type="button" id="bNeon" aria-pressed="false">Neon</button>
+        </div>
+        <div class="row"><label for="sLid">Lid</label><input id="sLid" type="range" min="0" max="180" value="0"><output id="oLid" for="sLid">0°</output></div>
+        <div class="row"><label for="sLatch">Latches</label><input id="sLatch" type="range" min="0" max="120" value="0"><output id="oLatch" for="sLatch">0°</output></div>
+        <div class="row"><label for="sCut">Section X</label><input id="sCut" type="range" min="-118" max="118" value="118"><output id="oCut" for="sCut">off</output></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Configuration</h2>
+      <dl class="kv">
+        <dt>Layout</dt><dd class="y">A · split</dd>
+        <dt>Lettering</dt><dd class="y">glitch, flush</dd>
+        <dt>Top line</dt><dd>電脳空間 // CYBERSPACE DIVISION</dd>
+        <dt>Latches</dt><dd class="y">yellow</dd>
+        <dt>Header</dt><dd>// HACK THE PLANET //</dd>
+        <dt>Prompt</dt><dd>&gt; ssh zerocool@0v3rr1d3</dd>
+        <dt>Hex line</dt><dd>30 56 33 52 52 31 44 33</dd>
+        <dt>QR code</dt><dd>repo link · 25 mm</dd>
+        <dt>Info line</dt><dd>UPLINK // ENCRYPTED</dd>
+        <dt>Build stamp</dt><dd data-version>v1.0.0</dd>
+      </dl>
+      <p class="muted">QR: 25 × 25 mm, 29 modules, inverted (yellow modules on the black lid, no tile). Encodes <span class="mono">HTTPS://GITHUB.COM/KONSTANTINDENERZ/UCONSOLE-HARDCASE</span>; the address is not printed as text. The fit-test coupon carries the code twice, inverted and as a yellow tile. <span class="mono">qr_inverted=false</span> brings the tile back for older scanners. 電脳空間 means "cyberspace". The hex line is 0V3RR1D3 in ASCII. CM4 or CM5 makes no difference to the uConsole housing.</p>
+    </section>
+  </aside>
+</div>
+
+<section class="sheet" id="downloads" aria-labelledby="h-dl">
+  <h2 id="h-dl">Downloads</h2>
+  <p>Release <span class="mono" data-version>v1.0.0</span>. One 3MF per plate, already arranged. Two-colour parts are one object with two bodies; each body carries its filament (black = 1, yellow = 2). Print each plate once. No supports on any part.</p>
+  <ul class="dls" id="dlList"></ul>
+  <p class="muted">Files from <span id="assetBase">the repository</span>. Source, PRINT.md and tools: <a data-repo href="https://github.com/konstantindenerz/uconsole-hardcase" rel="noopener">github.com/konstantindenerz/uconsole-hardcase</a>.</p>
+</section>
+
+<section class="sheet" id="print" aria-labelledby="h-print">
+  <h2 id="h-print">Print job</h2>
+  <h3>Requirements</h3>
+  <p>Bed at least 235 × 185 mm (largest part 232 × 180). The plates are laid out for 256 × 256 mm; on a smaller bed re-arrange them in the slicer. 0.4 mm nozzle, no supports. Two colours need a multi-material setup of any kind (AMS, MMU, tool changer, IDEX). A manual colour change at a layer is not enough: some inlays are vertical (hazard band on the base front, vent slit floors, shell of the handle bar). Tested on a Bambu Lab P3C (tool changer).</p>
+  <h3>Which files</h3>
+  <p>Bambu Studio and OrcaSlicer: the 3MF plates above; they carry the filament per part. PrusaSlicer, Cura and others: the <a href="https://github.com/konstantindenerz/uconsole-hardcase/tree/main/release/stl" rel="noopener">STL folder</a>, every printed part in print orientation. Load each <span class="mono">*_black</span> + <span class="mono">*_yellow</span> pair as one multi-part object and set the filament per part.</p>
+  <h3>One colour</h3>
+  <p>Print <span class="mono">base_black.stl</span> and <span class="mono">lid_split_black.stl</span> alone. The yellow areas are 1 mm inlays; without them the lid text stays an engraving. Use <span class="mono">latch_x2_mono.stl</span> (inlay joined) and <span class="mono">handle_mono.stl</span> (logo and text engraved 0.8 mm) instead of their colour pairs. <span class="mono">vault_cover.stl</span> is one colour anyway. Skip the yellow parts of the coupons and fit test.</p>
+  <div class="cols">
+    <div>
+      <h3>Order</h3>
+      <ol>
+        <li><b>Shells</b> (PLA): 01–04 and 08. Any order, 01 first makes sense.</li>
+        <li><b>TPU coupons</b> (05). Then stop. The inserts are tuned for an assumed TPU modulus of 26 MPa. Measure the coupons on a bathroom scale with the PLA stop blocks from plate 01 (see PRINT.md) and feed the three values to <span class="mono">tools/tpucalc.py --fit</span>.</li>
+        <li><b>TPU inserts</b> (06, 07). Only after the coupon check, with corrected geometry if needed.</li>
+      </ol>
+      <h3>Fit test first</h3>
+      <p>The uConsole with folded foot should drop into the frame with about 0.8 mm play. Join the base/lid sample with the latch and an M3 × 35: the lip must seat without force and the latch must click. Join the hinge pair with M3 × 35: it must turn freely. Scan both QR codes with iPhone and Android and compare the yellow. Then plates 02 to 04.</p>
+    </div>
+    <div>
+      <h3>Settings</h3>
+      <dl class="kv">
+        <dt>Bed</dt><dd>≥ 235 × 185 mm, textured PEI</dd>
+        <dt>Nozzle</dt><dd>0.4 mm</dd>
+        <dt>Layer</dt><dd>0.2 mm</dd>
+        <dt>First layer</dt><dd>0.2 mm, 15–20 mm/s</dd>
+        <dt>Walls</dt><dd>6 lines</dd>
+        <dt>Top / bottom</dt><dd>5 layers</dd>
+        <dt>Infill</dt><dd>15 % gyroid</dd>
+        <dt>Supports</dt><dd class="y">none</dd>
+        <dt>Prime tower</dt><dd>01–04, 08</dd>
+      </dl>
+      <p class="muted"><span class="mono">printcheck.py</span> checks every downward face: anchored bridge or at most 0.8 mm overhang. The lid knuckles stand on the bed for that reason. Everything is PLA and TPU. Shells in PLA Basic or PLA Tough+. Matte PLA has half the impact strength and softens from about 55 °C; don't leave it in a car.</p>
+      <p class="muted">Prime tower: keep it in bed area X 20–70 mm, Y 4–34 mm (origin front left, brim included). That field is free on every two-colour plate. Default width 35 mm, brim 3 mm. Single-filament plates need no tower.</p>
+    </div>
+  </div>
+  <h3>Colour check before slicing</h3>
+  <ol>
+    <li>Object list: every <span class="mono">…_yellow</span> part on filament 2, every <span class="mono">…_black</span> on filament 1. If Bambu Studio put everything on 1, set the yellow parts by hand. Not verified in the slicer yet.</li>
+    <li>Preview, colour scheme "filament": plate 02 shows yellow in the front hazard band and at the bottom of the twelve vent slots per side wall. The underside shows hexagons edge to edge. The vent coupon on plate 01 shows the same at small scale.</li>
+    <li>Plate 08: the handle bar is yellow on the outside in every layer (1.6 mm shell), black inside. Check whether the black shows through after printing.</li>
+  </ol>
+</section>
+
+<section class="sheet" id="specs" aria-labelledby="h-specs">
+  <h2 id="h-specs">Specs</h2>
+  <div class="cols">
+    <div>
+      <h3>Dimensions (mm)</h3>
+      <dl class="kv">
+        <dt>Case closed</dt><dd class="y">216.8 × 162.8 × 50.0</dd>
+        <dt>Incl. lugs, hinge, latches</dt><dd>232.0 × 186.8</dd>
+        <dt>Interior</dt><dd>212.0 × 158.0 × 46</dd>
+        <dt>Device bay</dt><dd>196.0 × 158.0</dd>
+        <dt>DATA//VAULT</dt><dd>14.0 × 158.0 × 35</dd>
+        <dt>uConsole with foot (measured)</dt><dd>174.5 × 137.6 × 33.1</dd>
+        <dt>Wall / floor / lid</dt><dd>2.4 / 2.0 / 2.0</dd>
+        <dt>Filament (est.)</dt><dd>≈ 340 g shell + 230 g TPU</dd>
+      </dl>
+      <p class="muted">Vault depth is 32.2 mm under the lid. Device dimensions from the official 3D model. The uConsole rests with its folded foot plate on a honeycomb field and with the back plate on two loop walls. Battery block and foot rails hang 4.7 mm clear of the floor skin.</p>
+    </div>
+    <div>
+      <h3>Mechanics</h3>
+      <dl class="kv">
+        <dt>Hinge</dt><dd>2 × 3 knuckles, M3</dd>
+        <dt>Opening angle</dt><dd class="y">0–180° free, no stop</dd>
+        <dt>Latch</dt><dd>2 × lever, M3 axle</dd>
+        <dt>Hook flat seat</dt><dd>2.2 mm, 5° undercut</dd>
+        <dt>Hook lever arm</dt><dd>+1.8 … +4.0 mm</dd>
+        <dt>Preload / snap travel</dt><dd>0.25 mm / ≈ 0.55 mm</dd>
+      </dl>
+      <p>The hook engages a groove in the lid block and sits on 2.2 mm of flat face. Both faces rise 5° outward, so load on the lid pulls the hook further in. Opening needs about 0.55 mm of lid give; that is the click. Press the lid lightly when closing. The groove is as wide as the latch; its end walls turn the lip into a bridge for printing. The lid swings to about 190° and rests on the table.</p>
+      <p class="muted">DATA//VAULT: slots for 4 × microSD, 2 × nano-SIM and the SIM pin. The yellow cover holds with 4 magnets (6 × 2 mm). <a href="#pics-vault">Pictures</a></p>
+    </div>
+  </div>
+  <h3>TPU inserts</h3>
+  <div class="tbl"><table>
+    <thead><tr><th scope="col">Direction</th><th scope="col">Springs</th><th scope="col">Peak</th><th scope="col">Travel</th></tr></thead>
+    <tbody>
+      <tr><td>bottom</td><td>honeycomb field + 2 loop walls</td><td class="n">159 g</td><td class="n">3.4 / 4.7 mm</td></tr>
+      <tr><td>top (lid)</td><td>ring walls, 870 mm</td><td class="n">155 g</td><td class="n">4.2 / 6.6 mm</td></tr>
+      <tr><td>front / back</td><td>20 chevrons per side</td><td class="n">136 g</td><td class="n">5.9 / 8.8 mm</td></tr>
+      <tr><td>right</td><td>24 chevrons</td><td class="n">192 g</td><td class="n">4.8 / 6.0 mm</td></tr>
+      <tr><td>left</td><td>17 long ribs + corners</td><td class="n">192 g</td><td class="n">4.3 / 6.0 mm</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">Peak is in units of g (acceleration). Computed for a flat drop from 50 cm, 650 g device, TPU 95A with a 26 MPa secant modulus (<span class="mono">tools/tpucalc.py</span>). Datasheets range from 9 to 48 MPa. At the low end every direction bottoms out; at the high end the peaks are two to three times higher. Hence the coupons. Tray and lid insert are removable, nothing is glued. Above the display there is a flat area for optional foam. <a href="#pics-tpu">Pictures</a></p>
+</section>
+
+<section class="sheet" id="bom" aria-labelledby="h-bom">
+  <h2 id="h-bom">Parts</h2>
+  <div class="tbl"><table>
+    <thead><tr><th scope="col">Part</th><th scope="col">Qty</th></tr></thead>
+    <tbody>
+      <tr><td>M3 × 35 socket head (DIN 912)</td><td class="n">4</td></tr>
+      <tr><td>M3 nyloc nut (DIN 985)</td><td class="n">4</td></tr>
+      <tr><td>Neodymium magnet 6 × 2 mm</td><td class="n">4</td></tr>
+      <tr><td>Adhesive bumpers, round, up to Ø 13 mm (optional)</td><td class="n">4</td></tr>
+      <tr><td>TPU 95A</td><td class="n">≈ 230 g</td></tr>
+      <tr><td>Soft foam up to 12 mm, over the display (optional)</td><td class="n">46 × 96 mm</td></tr>
+      <tr><td>25 mm webbing or 2 carabiners (optional)</td><td class="n">–</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">The M3 × 35 sticks out 1 mm (2 threads) past the nyloc nut.</p>
+</section>
+
+<section class="sheet" id="checks" aria-labelledby="h-checks">
+  <h2 id="h-checks">Checks</h2>
+  <ul class="chk">
+    <li><span class="pill ok">OK</span><span>Lid vs. base: no collision from 0 to 180°.</span></li>
+    <li><span class="pill ok">OK</span><span>Latch vs. base (0–120°) and vs. lid. With 0.6 mm lid travel it opens freely; with none the hook blocks, so it snaps.</span></li>
+    <li><span class="pill ok">OK</span><span>Real uConsole mesh vs. TPU inserts: springs land on flat faces, 6.6 mm above the highest key, 0.4 mm side clearance, lip preloaded 1.05 mm.</span></li>
+    <li><span class="pill ok">OK</span><span>Spring model: beam FEM vs. elastica within 0.2 %. All five directions pass 50 cm at 26 MPa.</span></li>
+    <li><span class="pill ok">OK</span><span>Largest part 232 × 180 mm, fits a 235 × 185 mm bed. No overlapping parts on any plate.</span></li>
+    <li><span class="pill ok">OK</span><span>Printed: the uConsole fits the frame, and the inverted lid QR code (25 modules, 1.0 mm) scans.</span></li>
+    <li><span class="pill ok">OK</span><span>All 30 print parts closed and manifold, flat on the plate, no unsupported ceilings.</span></li>
+    <li><span class="pill ok">OK</span><span>Underside measured on the exported mesh: regular hexagons edge to edge, no triangles between. Yellow exposed at the bottom of the vent slots and in the hazard band.</span></li>
+    <li><span class="pill ok">OK</span><span>Stand handle: 0.3 mm play on the strap lug, 0.25 mm air at the side wall, with the saddle no collision with base or lid (0–180°), prints without supports. The uConsole stands in the groove without cutting the handle (tightest 0.2 mm).</span></li>
+  </ul>
+  <h3>Open</h3>
+  <ul class="chk">
+    <li><span class="pill q">?</span><span>Stand handle (plate 08): try hook, saddle and pin from plate 01 on a strap lug (saddle on, frame up until both hooks click, pin in), load the handle with 3 kg for 10 minutes, stand the uConsole in the groove. Strength and tip stability are calculated, not measured: the saddle carries along its strands, 9 MPa carrying and 23 MPa with the loaded case held level, against 53 MPa for matte PLA.</span></li>
+    <li><span class="pill q">?</span><span>Fit test: latch, hinge. Adjust <span class="mono">preload</span> if needed.</span></li>
+    <li><span class="pill q">?</span><span>Coupon: scan the printed v1.0.0 QR codes with iPhone and Android (29 modules of 0.86 mm, finer than the printed 1.0 mm code; it scans from the renders). Pick the yellow depth (default 1.0 mm).</span></li>
+  </ul>
+</section>
+
+<section class="sheet" id="pictures" aria-labelledby="h-pics">
+  <h2 id="h-pics">Pictures</h2>
+  <h3 id="pics-case">Case</h3>
+  <div class="gallery">
+    <figure><a href="renders/case/top.jpg"><img src="renders/case/top.jpg" alt="Closed case seen from above: lid with 0V3RR1D3 logo, QR code and markings" width="1600" height="1200"></a><figcaption>lid</figcaption></figure>
+    <figure><a href="renders/case/iso.jpg"><img src="renders/case/iso.jpg" alt="Closed case, front three-quarter view" loading="lazy" width="1600" height="1200"></a><figcaption>front 3/4</figcaption></figure>
+    <figure><a href="renders/case/back.jpg"><img src="renders/case/back.jpg" alt="Hinge side of the closed case" loading="lazy" width="1600" height="1200"></a><figcaption>hinge side</figcaption></figure>
+    <figure><a href="renders/case/latch.jpg"><img src="renders/case/latch.jpg" alt="Close-up of a closed latch" loading="lazy" width="1600" height="1200"></a><figcaption>latch</figcaption></figure>
+    <figure><a href="renders/case/bottom.jpg"><img src="renders/case/bottom.jpg" alt="Case upside down: honeycomb underside with PROPERTY OF 0V3RR1D3" loading="lazy" width="1600" height="1200"></a><figcaption>underside</figcaption></figure>
+  </div>
+  <h3 id="pics-open">Opened</h3>
+  <div class="gallery">
+    <figure><a href="renders/open/empty.jpg"><img src="renders/open/empty.jpg" alt="Open case with the TPU inserts, no device" loading="lazy" width="1600" height="1200"></a><figcaption>empty</figcaption></figure>
+    <figure><a href="renders/open/device.jpg"><img src="renders/open/device.jpg" alt="Open case with the uConsole in the tray" loading="lazy" width="1600" height="1200"></a><figcaption>with uConsole</figcaption></figure>
+    <figure><a href="renders/open/flat.jpg"><img src="renders/open/flat.jpg" alt="Case with the lid opened to 180 degrees" loading="lazy" width="1600" height="1200"></a><figcaption>lid at 180°</figcaption></figure>
+  </div>
+  <h3 id="pics-tpu">TPU inserts</h3>
+  <div class="gallery">
+    <figure><a href="renders/tpu/tray.jpg"><img src="renders/tpu/tray.jpg" alt="TPU tray from above, honeycomb floor and logo" loading="lazy" width="1600" height="1200"></a><figcaption>tray</figcaption></figure>
+    <figure><a href="renders/tpu/lid_insert.jpg"><img src="renders/tpu/lid_insert.jpg" alt="TPU lid insert" loading="lazy" width="1600" height="1200"></a><figcaption>lid insert</figcaption></figure>
+    <figure><a href="renders/tpu/exploded.jpg"><img src="renders/tpu/exploded.jpg" alt="Exploded view: lid, TPU lid insert, TPU tray, base" loading="lazy" width="1600" height="1200"></a><figcaption>stack</figcaption></figure>
+  </div>
+  <h3 id="pics-vault">DATA//VAULT</h3>
+  <div class="gallery">
+    <figure><a href="renders/vault/closed.jpg"><img src="renders/vault/closed.jpg" alt="DATA//VAULT bay closed by the yellow magnetic cover" loading="lazy" width="1600" height="1200"></a><figcaption>closed</figcaption></figure>
+    <figure><a href="renders/vault/open.jpg"><img src="renders/vault/open.jpg" alt="DATA//VAULT with the cover off: 4 microSD, 2 nano-SIM and the SIM pin in their slots" loading="lazy" width="1600" height="1200"></a><figcaption>open</figcaption></figure>
+  </div>
+  <h3 id="handle">Stand handle</h3>
+  <p>Plate 08, matte PLA. Frame, saddle and locking pin on one strap lug: the saddle goes over the lug, the frame clicks onto its two tongues, the pin locks them. Carry handle on the case, desk stand for the uConsole on its own. Black frame with backrests, bar with a yellow shell, logo on top and 電脳空間 on the front.</p>
+  <div class="gallery">
+    <figure><a href="renders/handle/case.jpg"><img src="renders/handle/case.jpg" alt="Stand handle clipped onto a strap lug of the case" loading="lazy" width="1600" height="1200"></a><figcaption>on the case</figcaption></figure>
+    <figure><a href="renders/handle/solo.jpg"><img src="renders/handle/solo.jpg" alt="Stand handle on its own" loading="lazy" width="1600" height="1200"></a><figcaption>handle</figcaption></figure>
+    <figure><a href="renders/handle/stand.jpg"><img src="renders/handle/stand.jpg" alt="uConsole standing in the handle as a desk stand" loading="lazy" width="1600" height="1200"></a><figcaption>desk stand</figcaption></figure>
+    <figure><a href="renders/handle/case_stand.jpg"><img src="renders/handle/case_stand.jpg" alt="uConsole standing in the handle while it is clipped to the case" loading="lazy" width="1600" height="1200"></a><figcaption>stand on the case</figcaption></figure>
+    <figure><a href="renders/handle/hang.jpg"><img src="renders/handle/hang.jpg" alt="Case hanging on a wall peg by the handle" loading="lazy" width="1600" height="1200"></a><figcaption>on a wall peg</figcaption></figure>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span>0V3RR1D3 // uCONSOLE HARDCASE <span data-version>v1.0.0</span></span>
+  <span>Case, tools, docs: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener">CC BY-NC-SA 4.0</a></span>
+  <span>uConsole 3D model © ClockworkPi, GPL-3.0, display only</span>
+  <span>Konstantin Denerz</span>
+</footer>
+<noscript><p class="sheet">The 3D view and the download list need JavaScript. The plates are in <span class="mono">release/</span> of the <a href="https://github.com/konstantindenerz/uconsole-hardcase">repository</a>.</p></noscript>
+</body>
+</html>
